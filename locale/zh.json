@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "插话优先",
+    "description": "任务跑到一半时插话，立刻打断当前步骤并执行插话，不必等命令或工具跑完。",
+    "detail": "docs/DETAIL.md"
+  }
+}

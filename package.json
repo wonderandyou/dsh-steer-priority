@@ -1,0 +1,51 @@
+{
+  "name": "dsh-steer-priority",
+  "version": "0.1.0",
+  "private": true,
+  "description": "任务跑到一半时插话，立刻打断当前步骤并执行插话，不必等命令或工具跑完。纯插件实现，只调用 DSH 自己的 Agent/Inbox 接口。",
+  "meta": {
+    "title": "插话优先",
+    "description": "任务跑到一半时插话，立刻打断当前步骤并执行插话，不必等命令或工具跑完。纯插件实现，只调用 DSH 自己的 Agent/Inbox 接口。"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "slots"
+      ],
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "files": [
+    "lib",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "steer",
+    "interrupt"
+  ],
+  "license": "MIT"
+}

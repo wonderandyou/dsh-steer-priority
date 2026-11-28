@@ -1,0 +1,26 @@
+# dsh-steer-priority —— 插话优先
+#
+# 只做一件事：把本插件的 host 行插进来，不碰 profile 的 package.json。
+#
+# 可调项（都能省略，省略即用默认）：
+#   enabled        总开关。false = 本插件不存在，插话回到「等当前步骤结束」
+#   cooldownMs     两次抢占的最小间隔（毫秒）。0 = 每次都抢
+#   onlyRoots      只处理主会话，跳过 subagent（默认 false）
+#   debugTools     注册自测工具 steer_probe（默认 false，交付时保持关闭）
+#   guided         打断后注入「插话中断协议」，让模型用最小代价接上（默认 true）
+#   guideWindowMs  协议保持时长（毫秒，默认 120000）
+#   softInterrupt  被打断工具的结果文案改中性（默认 true；isError 仍是 true，那是引擎强制的）
+#   backgroundHint 常驻提示「长任务后台化」，插话就打断不到生产任务（默认 true）
+- insert:
+    - id: steer-priority
+      name: 'dsh-steer-priority'
+      config:
+        enabled: true
+        cooldownMs: 0
+        onlyRoots: false
+        debugTools: false
+        diag: false
+        guided: true
+        guideWindowMs: 120000
+        softInterrupt: true
+        backgroundHint: true

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Steering priority",
+    "description": "When you steer mid-task, the current step is interrupted right away and your message runs next instead of waiting for the running command or tool to finish.",
+    "detail": "docs/DETAIL.md"
+  }
+}
